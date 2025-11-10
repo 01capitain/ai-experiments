@@ -9,7 +9,98 @@ pnpm install          # from repo root to install all workspace deps
 pnpm --filter client dev
 ```
 
-Then visit `http://localhost:4200` for the chat UI. The `ChatService` currently mirrors prompts locally; wire it to your Nest chat endpoint when it is ready.
+Then visit `http://localhost:4200` for the chat UI. The `ChatService` now calls the Nest chat endpoint and renders any returned sources/citations.
+
+## Chat API (NestJS)
+
+The Nest app now exposes a Google File Search–ready surface under `/api/chat`.
+
+### Environment variables
+
+Copy `.env.sample` to `.env` and adjust as needed:
+
+```
+PORT=3000
+CLIENT_ORIGIN=http://localhost:4200
+GOOGLE_API_KEY=...
+GOOGLE_MODEL=models/gemini-1.5-pro
+GOOGLE_FILE_SEARCH_DATA_STORE=projects/.../dataStores/...
+GOOGLE_FILE_SEARCH_DATASET=helpkit-handbook
+```
+
+### REST contract
+
+`POST /api/chat/messages`
+
+```json
+{
+  "sessionId": "uuid-or-null",
+  "message": {
+    "id": "client-generated uuid",
+    "role": "user",
+    "content": "How do I reset my password?"
+  },
+  "context": {
+    "source": "web-client",
+    "metadata": {
+      "lang": "en"
+    }
+  },
+  "fileSearch": {
+    "dataset": "helpkit-handbook",
+    "maxChunks": 8,
+    "citations": true
+  }
+}
+```
+
+Response:
+
+```json
+{
+  "reply": {
+    "id": "server uuid",
+    "role": "bot",
+    "content": "Here is how to reset your password...",
+    "createdAt": "2025-01-06T12:00:00.000Z",
+    "meta": {
+      "model": "models/gemini-1.5-pro",
+      "latencyMs": 140,
+      "fileSearch": {
+        "dataset": "helpkit-handbook",
+        "maxChunks": 8,
+        "citations": true
+      }
+    }
+  },
+  "sources": [
+    {
+      "id": "doc-123",
+      "title": "Password Reset Guide",
+      "uri": "helpkit://articles/password-reset",
+      "snippet": "Navigate to Settings ▸ Security ▸ Reset Password…",
+      "score": 0.82
+    }
+  ]
+}
+```
+
+`GET /api/chat/health`
+
+```json
+{
+  "status": "ok",
+  "version": "1.0.0",
+  "timestamp": "2025-01-06T12:00:00.000Z",
+  "fileSearch": {
+    "datasetConfigured": true,
+    "dataStoreConfigured": false,
+    "apiKeyConfigured": true
+  }
+}
+```
+
+The Angular client consumes these endpoints and renders any returned sources beneath assistant responses. Replace the current mock reply generator with the real `ai` SDK + Google Generative AI File Search when credentials are ready.
 
 ## Project setup
 

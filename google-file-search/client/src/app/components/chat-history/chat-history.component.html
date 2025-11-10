@@ -2,14 +2,26 @@
   <div
     class="message"
     *ngFor="let message of messages ?? []; trackBy: trackById"
-    [class.user]="message.role === 'user'"
-    [class.bot]="message.role === 'bot'"
+    [ngClass]="[message.role, message.variant ?? 'default']"
   >
     <div class="meta">
-      <span class="role">{{ message.role === 'user' ? 'You' : 'Assistant' }}</span>
+      <span class="role">{{ roleLabel(message) }}</span>
       <span class="timestamp">{{ message.timestamp | date: 'shortTime' }}</span>
     </div>
     <p class="content">{{ message.content }}</p>
+
+    <div class="sources" *ngIf="message.sources?.length">
+      <p class="sources__label">Sources</p>
+      <ul>
+        <li *ngFor="let source of message.sources">
+          <a [href]="source.uri" target="_blank" rel="noreferrer noopener">
+            <strong>{{ source.title }}</strong>
+          </a>
+          <span>{{ source.snippet }}</span>
+          <small>relevance: {{ source.score | number: '1.2-2' }}</small>
+        </li>
+      </ul>
+    </div>
   </div>
 
   <div class="message bot typing" *ngIf="isProcessing">

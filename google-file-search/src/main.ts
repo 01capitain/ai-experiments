@@ -1,3 +1,4 @@
+import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import {
   FastifyAdapter,
@@ -12,15 +13,30 @@ async function bootstrap() {
     new FastifyAdapter({ logger: true }),
   );
 
+  app.setGlobalPrefix('api');
+  app.enableCors({
+    origin: process.env.CLIENT_ORIGIN?.split(',') ?? [
+      'http://localhost:4200',
+    ],
+  });
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+    }),
+  );
+
   const config = new DocumentBuilder()
-    .setTitle('File Uploads')
-    .setDescription('Endpoints to manage google document file search')
-    .setVersion('1.0')
+    .setTitle('HelpKit Chat API')
+    .setDescription(
+      'Endpoints for Google Generative AI File Search powered conversations',
+    )
+    .setVersion('1.0.0')
     .addTag('google-ai')
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, documentFactory);
+  SwaggerModule.setup('docs', app, documentFactory);
 
-  await app.listen(process.env.PORT ?? 3000);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 }
 bootstrap();
