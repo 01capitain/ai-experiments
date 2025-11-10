@@ -33,6 +33,17 @@
   box-shadow: 0 6px 20px rgba(40, 113, 255, 0.3);
 }
 
+.message.system {
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffafaf;
+}
+
+.message.error {
+  border: 1px solid rgba(255, 120, 120, 0.6);
+  background: rgba(255, 120, 120, 0.15);
+}
+
 .meta {
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -45,6 +56,50 @@
 .content {
   margin: 0;
   white-space: pre-wrap;
+}
+
+.sources {
+  background: rgba(5, 10, 27, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sources__label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.65rem;
+  opacity: 0.7;
+}
+
+.sources ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sources li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sources a {
+  color: #8fa2ff;
+  text-decoration: none;
+}
+
+.sources small {
+  opacity: 0.6;
 }
 
 .typing-indicator {

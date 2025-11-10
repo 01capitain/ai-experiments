@@ -1,21 +1,16 @@
+import { IsIn, IsNotEmpty, IsString } from 'class-validator';
+
+export type ChatRole = 'user' | 'bot';
+
 export class ChatMessageDto {
-  /**
-   * Optional identifier that lets the backend tie messages together.
-   */
-  conversationId?: string;
+  @IsString()
+  @IsNotEmpty()
+  id!: string;
 
-  /**
-   * The raw message sent by the client. Required.
-   */
-  message!: string;
+  @IsIn(['user', 'bot'])
+  role!: ChatRole;
 
-  /**
-   * Optional user identifier associated with the message.
-   */
-  userId?: string;
-
-  /**
-   * Arbitrary metadata payload sent alongside the message.
-   */
-  metadata?: Record<string, unknown>;
+  @IsString()
+  @IsNotEmpty()
+  content!: string;
 }

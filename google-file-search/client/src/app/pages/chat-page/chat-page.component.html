@@ -8,6 +8,19 @@
       </p>
     </header>
 
+    <ng-container *ngIf="healthStatus$ | async as health">
+      <div class="health-banner" [ngClass]="health.state" aria-live="polite">
+        <span class="dot"></span>
+        <div class="copy">
+          <strong>{{ health.message }}</strong>
+          <small *ngIf="health.checkedAt">Checked {{ health.checkedAt | date: 'shortTime' }}</small>
+        </div>
+        <button type="button" (click)="refreshHealth()">
+          Check again
+        </button>
+      </div>
+    </ng-container>
+
     <app-chat-history [messages]="messages$ | async" [isProcessing]="(processing$ | async) ?? false" />
 
     <app-chat-composer
