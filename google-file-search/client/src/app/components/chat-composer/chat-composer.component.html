@@ -1,0 +1,16 @@
+<form class="chat-composer" (ngSubmit)="submit()">
+  <label class="sr-only" for="chat-input">Message</label>
+  <textarea
+    id="chat-input"
+    name="message"
+    [(ngModel)]="message"
+    [disabled]="disabled"
+    placeholder="Type a prompt and press Enter to send. Shift + Enter adds a new line."
+    rows="3"
+    (keydown)="handleKeydown($event)"
+  ></textarea>
+
+  <button type="submit" [disabled]="disabled || !message.trim()" aria-label="Send message">
+    Send
+  </button>
+</form>

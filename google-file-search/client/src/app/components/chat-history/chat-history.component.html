@@ -1,0 +1,26 @@
+<div class="chat-history">
+  <div
+    class="message"
+    *ngFor="let message of messages ?? []; trackBy: trackById"
+    [class.user]="message.role === 'user'"
+    [class.bot]="message.role === 'bot'"
+  >
+    <div class="meta">
+      <span class="role">{{ message.role === 'user' ? 'You' : 'Assistant' }}</span>
+      <span class="timestamp">{{ message.timestamp | date: 'shortTime' }}</span>
+    </div>
+    <p class="content">{{ message.content }}</p>
+  </div>
+
+  <div class="message bot typing" *ngIf="isProcessing">
+    <div class="meta">
+      <span class="role">Assistant</span>
+      <span class="timestamp">typing…</span>
+    </div>
+    <div class="typing-indicator" aria-live="polite">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</div>

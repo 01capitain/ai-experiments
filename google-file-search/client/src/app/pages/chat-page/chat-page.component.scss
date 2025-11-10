@@ -1,0 +1,42 @@
+.chat-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+
+.chat-card {
+  width: min(800px, 100%);
+  background: rgba(13, 20, 37, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.5rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(30px);
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.75rem;
+  color: #8fa2ff;
+  margin: 0;
+}
+
+h1 {
+  margin: 0.3rem 0;
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.75;
+  line-height: 1.5;
+}

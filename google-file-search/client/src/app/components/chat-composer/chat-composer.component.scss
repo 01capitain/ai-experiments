@@ -1,0 +1,52 @@
+.chat-composer {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 8, 20, 0.8);
+  color: #f6f7fb;
+  resize: vertical;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #8fa2ff;
+  box-shadow: 0 0 0 2px rgba(143, 162, 255, 0.3);
+}
+
+button {
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff6cab, #736efe);
+  color: white;
+  transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
